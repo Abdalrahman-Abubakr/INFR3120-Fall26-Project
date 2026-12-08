@@ -1,7 +1,7 @@
 <%# Navigation bar included across view pages %>
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
   <div class="container">
-    <%# Brand link displaying logo and application title, routing to home %>
+    <%# Brand link displaying logo and application title %>
     <a class="navbar-brand d-flex align-items-center" href="/">
       <span class="fs-4 fw-bold me-2">🔍 CampusFind</span>
     </a>
@@ -16,31 +16,34 @@
       <ul class="navbar-nav ms-auto align-items-center">
         <%# Home navigation item %>
         <li class="nav-item">
-          <a class="nav-link" href="/">Home</a>
-        </li>
-        <%# Hero action link pointing to report creation %>
-        <li class="nav-item">
-          <a class="nav-link btn btn-warning text-dark px-3 ms-lg-2 me-lg-2" href="/reports/add">+ Report Item</a>
+          <a class="nav-link text-white me-2" href="/">Home</a>
         </li>
 
-        <%# Authentication-aware dynamic navigation (Rubric: 7 Marks) %>
+        <%# High-contrast action button (always visible) %>
+        <li class="nav-item me-3 my-1 my-lg-0">
+          <a class="btn btn-warning text-dark fw-bold px-3 py-1" href="/reports/add">
+            <i class="fa-solid fa-plus me-1"></i> Report Item
+          </a>
+        </li>
+
+        <%# Dynamic Authentication Navigation %>
         <% if (typeof user === 'undefined' || !user) { %>
-          <%# State 1: User is logged OUT - show Login and Register %>
+          <%# Logged Out: Show Login & Register %>
           <li class="nav-item">
-            <a class="nav-link text-light" href="/login">
+            <a class="nav-link text-white me-2" href="/login">
               <i class="fa-solid fa-right-to-bracket me-1"></i> Login
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link btn btn-outline-light btn-sm px-3 ms-lg-2" href="/register">Register</a>
+            <a class="btn btn-outline-light btn-sm px-3" href="/register">Register</a>
           </li>
         <% } else { %>
-          <%# State 2: User is logged IN - show Logout %>
+          <%# Logged In: Show Username & Logout %>
           <li class="nav-item text-light me-3 small">
             <i class="fa-solid fa-user me-1"></i> <%= user.username || 'User' %>
           </li>
           <li class="nav-item">
-            <a class="nav-link btn btn-outline-danger btn-sm px-3" href="/logout">
+            <a class="btn btn-outline-danger btn-sm px-3" href="/logout">
               <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
             </a>
           </li>
