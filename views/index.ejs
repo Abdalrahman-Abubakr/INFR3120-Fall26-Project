@@ -53,14 +53,14 @@
                 <td><%= item.category %></td>
                 <%# Conditionally apply badge color based on Lost (danger/red) vs Found (success/green) %>
                 <td>
-                  <span class="badge <%= item.type === 'Lost' ? 'bg-danger' : 'bg-success' %>">
+                  <span class="badge <%= item.reportType === 'Lost' ? 'bg-danger' : 'bg-success' %>">
                     <%= item.reportType %>
                   </span>
                 </td>
                 <%# Display location where item was lost or found %>
                 <td><%= item.location %></td>
                 <%# Display date of incident %>
-                <td><%= item.date %></td>
+                <td><%= item.date ? new Date(item.date).toLocaleDateString() : 'N/A' %></td>
                 <%# Conditionally render status badge color %>
                 <td>
                   <span class="badge <%= item.status === 'Claimed' ? 'bg-secondary' : 'bg-primary' %>">

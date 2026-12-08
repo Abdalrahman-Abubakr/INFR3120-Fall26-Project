@@ -85,13 +85,25 @@
             </div>
 
             <div class="mb-3">
-              <label for="description" class="form-label">Description</label>
-              <textarea
+            <label for="description" class="form-label">Description</label>
+            <textarea
                 class="form-control"
                 id="description"
                 name="description"
                 rows="4"
                 required><%= report.description %></textarea>
+            </div>
+
+            <div class="mb-3">
+            <label for="status" class="form-label">Status</label>
+            <select class="form-select" id="status" name="status" required>
+                <option value="Available" <%= report.status === 'Available' ? 'selected' : '' %>>
+                Available
+                </option>
+                <option value="Claimed" <%= report.status === 'Claimed' ? 'selected' : '' %>>
+                Claimed
+                </option>
+            </select>
             </div>
 
             <div class="d-flex gap-2">
