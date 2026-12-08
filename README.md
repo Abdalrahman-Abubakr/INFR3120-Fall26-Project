@@ -122,7 +122,7 @@ New reports are saved to the database and retrieved when the homepage loads.
 
 The application is deployed using Render.
 
-**Live Website:** https://campusfind-ffqh.onrender.com/
+**Live Website:** https://infr3120-fall26-project-rsyp.onrender.com
 
 **GitHub Repository:** https://github.com/Abdalrahman-Abubakr/INFR3120-Fall26-Project
 
