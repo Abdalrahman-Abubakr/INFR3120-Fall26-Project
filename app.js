@@ -3,6 +3,7 @@ var express = require("express");
 var path = require("path");
 var cookieParser = require("cookie-parser");
 var logger = require("morgan");
+var session = require("express-session");
 
 require('dotenv').config();
 const connectDB = require('./config/db');
@@ -10,7 +11,6 @@ connectDB();
 
 var indexRouter = require("./routes/index");
 var usersRouter = require("./routes/users");
-
 var reportsRouter = require("./routes/reports");
 
 var app = express();
@@ -25,9 +25,23 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, "public")));
 
+// Configure Session support for authentication
+app.use(session({
+  secret: process.env.SESSION_SECRET || 'campusfind-secret-key-2026',
+  resave: false,
+  saveUninitialized: false,
+  cookie: { maxAge: 1000 * 60 * 60 * 24 } // 1 day
+}));
+
+// Global user middleware for EJS templates (Member 2: Dynamic Navigation)
+app.use(function (req, res, next) {
+  // Makes the user object globally available to all views like header.ejs
+  res.locals.user = req.user || (req.session ? req.session.user : null) || null;
+  next();
+});
+
 app.use("/", indexRouter);
 app.use("/users", usersRouter);
-
 app.use("/reports", reportsRouter);
 
 // catch 404 and forward to error handler

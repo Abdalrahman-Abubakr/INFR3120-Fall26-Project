@@ -13,15 +13,38 @@
 
     <%# Collapsible navigation menu links %>
     <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto">
+      <ul class="navbar-nav ms-auto align-items-center">
         <%# Home navigation item %>
         <li class="nav-item">
-          <a class="nav-link active" href="/">Home</a>
+          <a class="nav-link" href="/">Home</a>
         </li>
-        <%# Hero action link pointing to the report creation form %>
+        <%# Hero action link pointing to report creation %>
         <li class="nav-item">
-          <a class="nav-link btn btn-warning text-dark px-3 ms-lg-2" href="/reports/add">+ Report Item</a>
+          <a class="nav-link btn btn-warning text-dark px-3 ms-lg-2 me-lg-2" href="/reports/add">+ Report Item</a>
         </li>
+
+        <%# Authentication-aware dynamic navigation (Rubric: 7 Marks) %>
+        <% if (typeof user === 'undefined' || !user) { %>
+          <%# State 1: User is logged OUT - show Login and Register %>
+          <li class="nav-item">
+            <a class="nav-link text-light" href="/login">
+              <i class="fa-solid fa-right-to-bracket me-1"></i> Login
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-outline-light btn-sm px-3 ms-lg-2" href="/register">Register</a>
+          </li>
+        <% } else { %>
+          <%# State 2: User is logged IN - show Logout %>
+          <li class="nav-item text-light me-3 small">
+            <i class="fa-solid fa-user me-1"></i> <%= user.username || 'User' %>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-outline-danger btn-sm px-3" href="/logout">
+              <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
+            </a>
+          </li>
+        <% } %>
       </ul>
     </div>
   </div>
