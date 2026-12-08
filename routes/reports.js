@@ -60,6 +60,7 @@ router.post("/edit/:id", requireAuth, async function (req, res, next) {
       location: req.body.location,
       date: req.body.date,
       reportType: req.body.type,
+      status: req.body.status,
     });
     res.redirect("/reports");
   } catch (error) {
