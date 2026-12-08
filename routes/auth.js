@@ -10,9 +10,11 @@ router.get("/register", function (req, res) {
 //Create new users in MongoDB Atlas
 router.post("/register", async function (req, res, next) {
     try {
-        const { username, email, password } = req.body;
+        const username = (req.body.username || "").trim();
+        const email = (req.body.email || "").toLowerCase().trim();
+        const password = req.body.password;
 
-        // Prevents duplicate users
+        // Prevents duplicate users using normalized values
         const existingUser = await User.findOne({ $or: [{ email }, { username }] });
         if (existingUser) {
             return res.status(400).render("register", {
@@ -37,10 +39,11 @@ router.get("/login", function (req, res) {
 //Authenticate user and create session
 router.post("/login", async function (req, res, next) {
     try {
-        const { email, password } = req.body;
+        const email = (req.body.email || "").toLowerCase().trim();
+        const password = req.body.password;
 
         //email + password matching
-        const user = await User.findOne({ email: email.toLowerCase().trim() });
+        const user = await User.findOne({ email });
         if (!user || user.password !== password) {
             return res.status(401).render("login", {
                 error: "Invalid email or password.",
