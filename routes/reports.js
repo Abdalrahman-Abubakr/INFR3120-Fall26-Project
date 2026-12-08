@@ -14,13 +14,13 @@ router.get("/", async function (req, res, next) {
   }
 });
 
-// Form to report item
-router.get("/add", function (req, res, next) {
+// Protected: Form to report item
+router.get("/add", requireAuth, function (req, res, next) {
   res.render("add-report");
 });
 
-// Handle report creation
-router.post("/add", async function (req, res, next) {
+// Protected: Handle report creation
+router.post("/add", requireAuth, async function (req, res, next) {
   try {
     const newReport = new Report({
       itemName: req.body.title,
