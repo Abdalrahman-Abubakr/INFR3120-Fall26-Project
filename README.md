@@ -11,12 +11,17 @@ Each report contains information such as the item name, category, description, l
 ## 2. Features
 
 - **Homepage:** Displays recently submitted lost and found reports.
-- **Submit a Report:** Allows users to submit details about lost or found items.
+- **Submit a Report:** Allows logged-in users to submit details about lost or found items.
 - **Report Categories:** Organizes items into categories such as Electronics, Clothing, Keys, and Other.
 - **Report Types:** Identifies whether an item was Lost or Found.
 - **Report Status:** Tracks whether an item is Available or Claimed.
-- **Database Storage:** Stores submitted reports in MongoDB Atlas.
+- **User Registration:** Allows new users to create an account.
+- **User Login and Logout:** Allows registered users to log in and securely end their sessions.
+- **Authentication:** Requires users to log in before submitting, editing, or deleting reports.
+- **Report Management:** Allows authorized users to edit and delete reports.
+- **Database Storage:** Stores user accounts and submitted reports in MongoDB Atlas.
 - **Dynamic Content:** Retrieves reports from the database and displays them on the homepage.
+- **Dynamic Navigation:** Displays navigation options based on whether a user is logged in.
 
 ## 3. Technologies Used
 
@@ -25,7 +30,7 @@ Each report contains information such as the item name, category, description, l
 | Node.js        | JavaScript runtime for the server                  |
 | Express.js     | Handles server routes and requests                 |
 | EJS            | Generates dynamic HTML pages                       |
-| MongoDB Atlas  | Stores lost and found reports                      |
+| MongoDB Atlas  | Stores user accounts and lost and found reports    |
 | Mongoose       | Defines database models and interacts with MongoDB |
 | Bootstrap      | Helps style the user interface                     |
 | dotenv         | Loads environment variables                        |
@@ -40,16 +45,27 @@ CampusFind/
 ├── bin/
 ├── config/
 │   └── db.js
+├── middleware/
+│   └── auth.js
 ├── models/
-│   └── Report.js
+│   ├── Report.js
+│   └── User.js
 ├── routes/
 │   ├── index.js
 │   ├── reports.js
-│   └── users.js
+│   ├── users.js
+│   └── auth.js
 ├── views/
 │   ├── index.ejs
+│   ├── reports.ejs
 │   ├── add-report.ejs
+│   ├── edit-report.ejs
+│   ├── login.ejs
+│   ├── register.ejs
+│   ├── error.ejs
 │   └── partials/
+│       ├── header.ejs
+│       └── footer.ejs
 ├── public/
 │   ├── images/
 │   ├── javascripts/
@@ -64,37 +80,37 @@ CampusFind/
 
 To run CampusFind locally:
 
-1. Clone the repository:
+**1. Clone the repository:**
 
 ```bash
 git clone https://github.com/Abdalrahman-Abubakr/INFR3120-Fall26-Project.git
 ```
 
-2. Navigate into the project directory:
+**2. Navigate into the project directory:**
 
 ```bash
 cd INFR3120-Fall26-Project
 ```
 
-3. Install the required dependencies:
+**3. Install the required dependencies:**
 
 ```bash
 npm install
 ```
 
-4. Create a `.env` file in the project root and add your MongoDB connection string:
+**4. Create a `.env` file in the project root and add your MongoDB connection string:**
 
 ```env
 MONGO_URI=your_mongodb_connection_string
 ```
 
-5. Start the application:
+**5. Start the application:**
 
 ```bash
 npm start
 ```
 
-6. Open the application in your browser:
+**6. Open the application in your browser:**
 
 ```text
 http://localhost:3000
@@ -104,7 +120,7 @@ http://localhost:3000
 
 ## 6. Database
 
-CampusFind uses MongoDB Atlas to store submitted reports.
+CampusFind uses MongoDB Atlas to store user accounts and submitted reports.
 
 The Report model includes the following fields:
 
@@ -116,7 +132,9 @@ The Report model includes the following fields:
 - `reportType`
 - `status`
 
-New reports are saved to the database and retrieved when the homepage loads.
+The User model stores account information used for registration and authentication.
+
+New reports are saved to the database and retrieved when the homepage loads. User account information is also stored in the database to support registration and login functionality.
 
 ## 7. Live Application
 
@@ -128,16 +146,16 @@ The application is deployed using Render.
 
 ## 8. Project Scope and Future Improvements
 
-The first release focuses on submitting lost and found reports, storing them in MongoDB, and displaying them on the homepage.
+The current release focuses on submitting lost and found reports, storing them in MongoDB, displaying them on the homepage, and providing user authentication and report management functionality.
 
 Possible future improvements include:
 
 - Searching and filtering reports.
-- User accounts and authentication.
 - A more complete item-claiming process.
 - Additional report management features.
+- Improved user account management.
 
-## 9. sources used for thie web site
+## 9. Sources Used for This Website
 
 - Bootstrap 5.3 (Navbar, Form layouts, Tables, Badges, and Grid system): https://getbootstrap.com/docs/5.3/
 - Express.js (Application framework and GET/POST routing logic): https://expressjs.com/
