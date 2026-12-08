@@ -1,16 +1,125 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>CampusFind - Reports</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusFind - Reports</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-    <h1>CampusFind Lost & Found Reports</h1>
 
-    <p>Here you can browse lost and found items.</p>
+<body class="d-flex flex-column min-vh-100 bg-light">
 
-    <% if (reports.length === 0) { %>
-        <p>No reports have been submitted yet.</p>
-    <% } %>
+  <%- include('partials/header') %>
+
+  <div class="container my-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="fw-bold">Lost & Found Reports</h1>
+        <p class="text-muted mb-0">Browse items reported by the Ontario Tech community.</p>
+      </div>
+
+      <a href="/reports/add" class="btn btn-primary">
+        + Report an Item
+      </a>
+    </div>
+
+    <div class="table-responsive bg-white rounded-3 shadow-sm p-3">
+
+      <table class="table table-hover align-middle">
+
+        <thead class="table-dark">
+          <tr>
+            <th>Item Name</th>
+            <th>Category</th>
+            <th>Type</th>
+            <th>Location</th>
+            <th>Date</th>
+            <th>Status</th>
+
+            <% if (user) { %>
+              <th>Actions</th>
+            <% } %>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <% if (reports && reports.length > 0) { %>
+
+            <% reports.forEach(item => { %>
+
+              <tr>
+                <td class="fw-bold"><%= item.itemName %></td>
+
+                <td><%= item.category %></td>
+
+                <td>
+                  <span class="badge <%= item.reportType === 'Lost' ? 'bg-danger' : 'bg-success' %>">
+                    <%= item.reportType %>
+                  </span>
+                </td>
+
+                <td><%= item.location %></td>
+
+                <td>
+                  <%= item.date ? new Date(item.date).toLocaleDateString() : 'N/A' %>
+                </td>
+
+                <td>
+                  <span class="badge <%= item.status === 'Claimed' ? 'bg-secondary' : 'bg-primary' %>">
+                    <%= item.status %>
+                  </span>
+                </td>
+
+                <% if (user) { %>
+                  <td>
+                    <div class="d-flex gap-2">
+
+                      <a href="/reports/edit/<%= item._id %>" class="btn btn-sm btn-warning">
+                        Edit
+                      </a>
+
+                      <form action="/reports/delete/<%= item._id %>" method="POST"
+                            onsubmit="return confirm('Are you sure you want to delete this report?');">
+
+                        <button type="submit" class="btn btn-sm btn-danger">
+                          Delete
+                        </button>
+
+                      </form>
+
+                    </div>
+                  </td>
+                <% } %>
+
+              </tr>
+
+            <% }) %>
+
+          <% } else { %>
+
+            <tr>
+              <td colspan="<%= user ? 7 : 6 %>" class="text-center text-muted py-4">
+                No lost or found items have been reported yet.
+              </td>
+            </tr>
+
+          <% } %>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <%- include('partials/footer') %>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>
